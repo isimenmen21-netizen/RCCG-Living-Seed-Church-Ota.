@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Ministry image placeholder</title>
+  <desc id="desc">Abstract artwork placeholder for a church ministry image. Replace with an official photograph.</desc>
+  <rect width="1200" height="750" fill="#F5EAF1"/>
+  <circle cx="160" cy="650" r="200" fill="#A6207D" opacity="0.08"/>
+  
+    <circle cx="440" cy="390" r="230" fill="#A6207D" opacity="0.82"/>
+    <circle cx="820" cy="420" r="230" fill="#22B8B5" opacity="0.8"/>
+    <circle cx="630" cy="410" r="160" fill="#FFFFFF" opacity="0.82"/>
+    <circle cx="630" cy="410" r="78" fill="#A6207D"/>
+    <path d="M300 690H990" stroke="#A6207D" stroke-width="5" opacity="0.3"/>
+    <circle cx="300" cy="170" r="30" fill="#22B8B5" opacity="0.6"/>
+    <circle cx="1010" cy="170" r="46" fill="#A6207D" opacity="0.28"/>
+  <rect x="44" y="44" width="330" height="44" rx="22" fill="#223B55"/>
+  <text x="209" y="72" text-anchor="middle" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#FFFFFF">MINISTRY IMAGE PLACEHOLDER</text>
+</svg>

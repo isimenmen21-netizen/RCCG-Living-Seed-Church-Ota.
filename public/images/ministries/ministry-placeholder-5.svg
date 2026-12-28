@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Ministry image placeholder</title>
+  <desc id="desc">Abstract artwork placeholder for a church ministry image. Replace with an official photograph.</desc>
+  <rect width="1200" height="750" fill="#FBF6DD"/>
+  <circle cx="160" cy="650" r="200" fill="#D8AE12" opacity="0.08"/>
+  
+    <circle cx="880" cy="330" r="180" fill="#D8AE12" opacity="0.16"/>
+    <path d="M340 300C460 270 570 300 650 370C730 300 840 270 960 300V670C840 640 730 670 650 740C570 670 460 640 340 670Z" fill="#315073"/>
+    <path d="M380 290C490 266 580 294 650 356V706C580 646 490 616 380 640Z" fill="#FFFFFF"/>
+    <path d="M920 290C810 266 720 294 650 356V706C720 646 810 616 920 640Z" fill="#FFFFFF" opacity="0.9"/>
+    <g stroke="#D8AE12" stroke-width="8" stroke-linecap="round">
+      <path d="M420 360C490 348 550 366 600 402"/><path d="M420 420C490 408 550 426 600 462"/>
+      <path d="M420 480C490 468 550 486 600 522"/><path d="M880 360C810 348 750 366 700 402"/>
+      <path d="M880 420C810 408 750 426 700 462"/><path d="M880 480C810 468 750 486 700 522"/>
+    </g>
+  <rect x="44" y="44" width="330" height="44" rx="22" fill="#223B55"/>
+  <text x="209" y="72" text-anchor="middle" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#FFFFFF">MINISTRY IMAGE PLACEHOLDER</text>
+</svg>
