@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { MouseEventHandler, ReactNode } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 type ButtonVariant =
   | "primary"
@@ -15,7 +14,7 @@ type ButtonLinkProps = {
   variant?: ButtonVariant;
   size?: "md" | "sm";
   className?: string;
-  withArrow?: boolean;
+  /** Optional leading icon (e.g. a brand mark). Buttons carry no trailing arrows. */
   icon?: ReactNode;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
   ariaLabel?: string;
@@ -29,7 +28,6 @@ export function ButtonLink({
   variant = "primary",
   size = "md",
   className = "",
-  withArrow = false,
   icon,
   onClick,
   ariaLabel,
@@ -50,12 +48,6 @@ export function ButtonLink({
     <>
       {icon}
       <span>{children}</span>
-      {withArrow &&
-        (isExternal ? (
-          <ArrowUpRight aria-hidden="true" className="size-4" />
-        ) : (
-          <ArrowRight aria-hidden="true" className="size-4" />
-        ))}
     </>
   );
 

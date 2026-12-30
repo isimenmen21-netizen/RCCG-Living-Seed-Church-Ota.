@@ -5,11 +5,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Building2,
+  CalendarDays,
   ChevronDown,
   ChevronRight,
   Home,
+  Images,
+  Info,
   LayoutGrid,
   Menu,
+  MonitorPlay,
+  UsersRound,
   X,
 } from "lucide-react";
 import { navItems, youtube, type NavItem } from "@/data/site";
@@ -27,11 +32,25 @@ function matchesPath(currentPath: string, href: string): boolean {
   return currentPath === normalizePath(href);
 }
 
-const submenuIcons = [LayoutGrid, Building2, Home];
+const submenuIcons: Record<string, typeof Home> = {
+  "/about/": Info,
+  "/pastorate/": UsersRound,
+  "/ministries/": LayoutGrid,
+  "/departments/": Building2,
+  "/house-fellowship/": Home,
+  "/events/": CalendarDays,
+  "/sermons/": MonitorPlay,
+  "/gallery/": Images,
+};
 const submenuBlurbs: Record<string, string> = {
+  "/about/": "Who we are and what we believe",
+  "/pastorate/": "Servants who shepherd with love",
   "/ministries/": "Explore every ministry and unit",
   "/departments/": "The teams that serve our church",
   "/house-fellowship/": "Faith closer to home",
+  "/events/": "Upcoming gatherings and services",
+  "/sermons/": "Watch and listen on YouTube",
+  "/gallery/": "Moments of faith, joy and family",
 };
 
 function submenuId(label: string): string {
@@ -176,8 +195,8 @@ export function Header() {
               id={submenuId(item.label)}
               className="animate-dropdown overflow-hidden rounded-2xl border border-white/10 bg-brand-navy p-2 shadow-2xl shadow-black/45 ring-1 ring-black/20"
             >
-              {item.children?.map((child, index) => {
-                const Icon = submenuIcons[index] ?? LayoutGrid;
+              {item.children?.map((child) => {
+                const Icon = submenuIcons[child.href] ?? LayoutGrid;
                 const isChildActive = matchesPath(currentPath, child.href);
                 return (
                   <li key={child.href}>

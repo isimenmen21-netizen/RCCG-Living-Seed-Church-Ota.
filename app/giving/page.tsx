@@ -68,7 +68,7 @@ export default function GivingPage() {
         description="Every tithe, offering and gift helps advance God’s work through RCCG Living Seed Church, Ota — from weekly worship and teaching to outreach and missions."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="#giving-details" variant="light" withArrow>
+          <ButtonLink href="#giving-details" variant="light">
             Ways to Give
           </ButtonLink>
           <ButtonLink

@@ -69,7 +69,7 @@ export const siteConfig = {
    * will show a clear "coming soon" note instead of inventing details.
    */
   contact: {
-    streetAddress: "", // e.g. "12 Example Street, Ijoko Road"
+    streetAddress: "2nd Floor, Gateway Mortgage Bank Building, Estate Bus Stop",
     city: "Ota",
     state: "Ogun State",
     country: "Nigeria",
@@ -86,24 +86,39 @@ export type NavItem = {
 };
 
 /**
- * Primary navigation. `Ministries` carries a sub-navigation for the
- * Departments and House Fellowship Centres pages.
+ * Primary navigation. Kept short on purpose: related pages live inside
+ * dropdown sub-navigations (About Us, Ministries, Media & Events) so the
+ * header shows five top-level items plus the Giving and Plan Your Visit
+ * buttons.
  */
 export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about/" },
-  { label: "Pastorate", href: "/pastorate/" },
+  {
+    label: "About Us",
+    href: "/about/",
+    children: [
+      { label: "About Us", href: "/about/" },
+      { label: "Pastorate", href: "/pastorate/" },
+    ],
+  },
   {
     label: "Ministries",
     href: "/ministries/",
     children: [
+      { label: "Ministries", href: "/ministries/" },
       { label: "Departments", href: "/departments/" },
       { label: "House Fellowship Centres", href: "/house-fellowship/" },
     ],
   },
-  { label: "Events", href: "/events/" },
-  { label: "Sermons", href: "/sermons/" },
-  { label: "Gallery", href: "/gallery/" },
+  {
+    label: "Media & Events",
+    href: "/events/",
+    children: [
+      { label: "Events", href: "/events/" },
+      { label: "Sermons", href: "/sermons/" },
+      { label: "Gallery", href: "/gallery/" },
+    ],
+  },
   { label: "Contact Us", href: "/contact/" },
 ];
 

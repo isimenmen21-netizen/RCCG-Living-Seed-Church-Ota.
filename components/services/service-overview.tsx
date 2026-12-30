@@ -136,7 +136,6 @@ function OnlineCard() {
         href={youtube.liveUrl}
         variant="light"
         size="sm"
-        withArrow
         icon={<YouTubeIcon aria-hidden="true" className="size-4" />}
         className="mt-6"
       >

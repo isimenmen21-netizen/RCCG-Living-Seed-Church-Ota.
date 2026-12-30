@@ -28,7 +28,6 @@ export function MinistriesPreview() {
           <ButtonLink
             href="/ministries/"
             variant="outline"
-            withArrow
             className="shrink-0 self-start lg:self-auto"
           >
             Explore Our Ministries

@@ -11,8 +11,9 @@ type LogoProps = {
 
 /**
  * Official supplied logo + a readable typographic label.
- * The logo image itself is never recreated, recoloured or cropped, and always
- * sits on a light rounded tile so it stays clear on the navy header/footer.
+ * The logo image is never recreated or redrawn, and always sits on a white
+ * circular tile so it stays clear on the navy header/footer. A light CSS
+ * saturation/contrast boost (`.logo-vivid`) keeps the colours vivid on screen.
  */
 export function Logo({
   tone = "default",
@@ -35,7 +36,7 @@ export function Logo({
           height={siteConfig.logo.height}
           loading={eager ? "eager" : "lazy"}
           fetchPriority={eager ? "high" : "auto"}
-          className="size-11 shrink-0 rounded-2xl bg-white object-contain p-0.5 shadow-lg shadow-black/25 ring-1 ring-white/25 transition-transform duration-300 group-hover:scale-[1.05] sm:size-12"
+          className="logo-vivid size-12 shrink-0 rounded-full bg-white object-contain p-0.5 shadow-lg shadow-black/25 ring-2 ring-white/35 transition-transform duration-300 group-hover:scale-[1.05] sm:size-14"
         />
       </span>
       <span className="flex min-w-0 flex-col">

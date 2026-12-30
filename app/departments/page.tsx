@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
   HandHeart,
   HeartHandshake,
   Info,
@@ -57,10 +56,10 @@ export default function DepartmentsPage() {
         description="Departments are the teams that help our church family worship, grow and care for one another. Every member has a part to play at Seed Arena."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <ButtonLink href="/contact/" variant="light" withArrow>
+          <ButtonLink href="/contact/" variant="light">
             Ask About Serving
           </ButtonLink>
-          <ButtonLink href="/ministries/" variant="outline-light" withArrow>
+          <ButtonLink href="/ministries/" variant="outline-light">
             Explore Ministries
           </ButtonLink>
         </div>
@@ -104,10 +103,10 @@ export default function DepartmentsPage() {
             </div>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <ButtonLink href="/contact/" variant="blue" withArrow>
+              <ButtonLink href="/contact/" variant="blue">
                 Get in Touch
               </ButtonLink>
-              <ButtonLink href="/house-fellowship/" variant="outline" withArrow>
+              <ButtonLink href="/house-fellowship/" variant="outline">
                 House Fellowship Centres
               </ButtonLink>
             </div>
@@ -202,9 +201,6 @@ export default function DepartmentsPage() {
                   Explore all ministries
                 </span>
               </span>
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-mist text-brand-blue transition-colors group-hover:bg-brand-green group-hover:text-white">
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </span>
             </Link>
             <Link
               href="/house-fellowship/"
@@ -218,9 +214,6 @@ export default function DepartmentsPage() {
                 <span className="mt-1.5 block font-display text-xl font-semibold text-brand-blue-deep">
                   House Fellowship Centres
                 </span>
-              </span>
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-mist text-brand-blue transition-colors group-hover:bg-brand-green group-hover:text-white">
-                <ArrowRight aria-hidden="true" className="size-4" />
               </span>
             </Link>
           </div>

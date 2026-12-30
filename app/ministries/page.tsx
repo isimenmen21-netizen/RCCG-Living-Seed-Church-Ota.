@@ -54,14 +54,13 @@ export default function MinistriesPage() {
                 would love to help you find where you fit.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <ButtonLink href="/departments/" variant="outline" size="sm" withArrow>
+                <ButtonLink href="/departments/" variant="outline" size="sm">
                   Explore Departments
                 </ButtonLink>
                 <ButtonLink
                   href="/house-fellowship/"
                   variant="outline"
                   size="sm"
-                  withArrow
                 >
                   House Fellowship Centres
                 </ButtonLink>
@@ -84,7 +83,6 @@ export default function MinistriesPage() {
                   href="/contact/"
                   variant="outline"
                   size="sm"
-                  withArrow
                   className="mt-4"
                 >
                   Get in Touch
@@ -150,7 +148,6 @@ export default function MinistriesPage() {
                 <ButtonLink
                   href="/contact/"
                   variant="outline-light"
-                  withArrow
                 >
                   Contact Us
                 </ButtonLink>

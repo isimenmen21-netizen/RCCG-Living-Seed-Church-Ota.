@@ -95,7 +95,7 @@ export function WelcomeSection() {
           </ul>
 
           <div className="mt-9">
-            <ButtonLink href="/about/" variant="blue" withArrow>
+            <ButtonLink href="/about/" variant="blue">
               Discover Our Story
             </ButtonLink>
           </div>

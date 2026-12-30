@@ -297,10 +297,10 @@ export default function AboutPage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 lg:flex-col">
-                <ButtonLink href="/contact/" variant="blue" withArrow>
+                <ButtonLink href="/contact/" variant="blue">
                   Get in Touch
                 </ButtonLink>
-                <ButtonLink href="/pastorate/" variant="outline" withArrow>
+                <ButtonLink href="/pastorate/" variant="outline">
                   Meet the Pastorate
                 </ButtonLink>
               </div>

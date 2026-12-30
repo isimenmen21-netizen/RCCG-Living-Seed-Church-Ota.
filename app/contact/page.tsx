@@ -82,7 +82,7 @@ export default function ContactPage() {
         description="Have a question, a prayer request or want to plan your first visit? Reach out to RCCG Living Seed Church, Ota — our team will be glad to help."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="#contact-form" variant="light" withArrow>
+          <ButtonLink href="#contact-form" variant="light">
             Send a Message
           </ButtonLink>
           <ButtonLink href="#plan-your-visit" variant="outline-light">
@@ -297,7 +297,6 @@ export default function ContactPage() {
               <ButtonLink
                 href={siteConfig.map.shareUrl}
                 variant="blue"
-                withArrow
                 className="mt-6"
               >
                 Open in Google Maps
@@ -434,7 +433,7 @@ export default function ContactPage() {
               </ul>
 
               <div className="mt-7 flex flex-col gap-3 border-t border-white/10 pt-7 sm:flex-row sm:flex-wrap">
-                <ButtonLink href="#contact-form" variant="light" withArrow>
+                <ButtonLink href="#contact-form" variant="light">
                   Send Us a Message
                 </ButtonLink>
                 <ButtonLink

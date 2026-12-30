@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
   BookOpen,
   HeartHandshake,
   Info,
@@ -58,7 +57,7 @@ export default function HouseFellowshipPage() {
         description="House fellowship centres are smaller gatherings of our church family for fellowship, prayer and the Word. Confirmed centre details will be published here as soon as they are supplied by the church."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <ButtonLink href="/contact/" variant="light" withArrow>
+          <ButtonLink href="/contact/" variant="light">
             Ask About a Centre
           </ButtonLink>
           <ButtonLink
@@ -149,10 +148,10 @@ export default function HouseFellowshipPage() {
             </div>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <ButtonLink href="/contact/" variant="blue" withArrow>
+              <ButtonLink href="/contact/" variant="blue">
                 Ask About House Fellowship
               </ButtonLink>
-              <ButtonLink href="/ministries/" variant="outline" withArrow>
+              <ButtonLink href="/ministries/" variant="outline">
                 Explore Ministries
               </ButtonLink>
             </div>
@@ -227,7 +226,7 @@ export default function HouseFellowshipPage() {
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-                <ButtonLink href="/contact/" variant="light" withArrow>
+                <ButtonLink href="/contact/" variant="light">
                   Contact the Church
                 </ButtonLink>
                 <Link
@@ -235,7 +234,6 @@ export default function HouseFellowshipPage() {
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/[0.06] px-6 py-3 text-sm font-extrabold text-white transition-colors hover:border-white hover:bg-white hover:text-brand-blue-deep"
                 >
                   Explore Departments
-                  <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
               </div>
             </div>

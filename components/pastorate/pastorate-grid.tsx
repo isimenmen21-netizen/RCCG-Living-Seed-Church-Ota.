@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Quote, X } from "lucide-react";
+import { Quote, X } from "lucide-react";
 import type { PastorateMember } from "@/data/pastorate";
 
 type PastorateGridProps = {
@@ -69,11 +69,10 @@ export function PastorateGrid({ members, className = "" }: PastorateGridProps) {
                     <button
                       type="button"
                       onClick={() => setSelected(member)}
-                      className="inline-flex w-full items-center justify-between gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-extrabold text-brand-blue-deep transition-colors hover:bg-brand-yellow focus-visible:outline-white"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-extrabold text-brand-blue-deep transition-colors hover:bg-brand-yellow focus-visible:outline-white"
                       aria-label={`Read profile of ${member.name}`}
                     >
                       Read profile
-                      <ArrowRight aria-hidden="true" className="size-4" />
                     </button>
                   </div>
                 ) : null}

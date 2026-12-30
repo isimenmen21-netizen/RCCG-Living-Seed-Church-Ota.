@@ -44,7 +44,7 @@ export function GivingInvitation() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <ButtonLink href="/giving/" variant="light" withArrow>
+                <ButtonLink href="/giving/" variant="light">
                   Giving Information
                 </ButtonLink>
                 <span className="inline-flex items-center gap-2 text-xs font-bold text-white/70">

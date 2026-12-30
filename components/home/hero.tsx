@@ -74,7 +74,7 @@ export function Hero() {
               <ButtonLink href="/contact/#plan-your-visit" variant="primary">
                 Plan Your Visit
               </ButtonLink>
-              <ButtonLink href="/about/" variant="outline-light" withArrow>
+              <ButtonLink href="/about/" variant="outline-light">
                 Discover Our Church
               </ButtonLink>
             </div>
@@ -180,12 +180,6 @@ export function Hero() {
                 </span>
                 <span className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-white/60 transition-colors group-hover:text-brand-yellow">
                   Join us on YouTube
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform duration-300 group-hover:translate-x-0.5"
-                  >
-                    →
-                  </span>
                 </span>
               </Link>
               <Link
@@ -201,12 +195,6 @@ export function Hero() {
                 </span>
                 <span className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-white/60 transition-colors group-hover:text-brand-yellow">
                   See what’s coming up
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform duration-300 group-hover:translate-x-0.5"
-                  >
-                    →
-                  </span>
                 </span>
               </Link>
             </div>

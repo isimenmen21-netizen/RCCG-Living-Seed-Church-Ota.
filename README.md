@@ -27,7 +27,8 @@ Exactly **eleven pages** plus a branded 404 page:
 ### Header, navigation and motion
 
 - **Navy header bar** (`#0B2444`) with white text, a white logo chip, no underlines, clear hover/active states (active page gets a soft pill and yellow dot), and a subtle green → turquoise → yellow gradient rule along the bottom.
-- **Primary navigation:** Home, About Us, Pastorate, Ministries ▾, Events, Sermons, Gallery, Contact Us. **Ministries** opens a dropdown containing the Ministries overview, Departments and House Fellowship Centres. The parent stays marked active on any child page.
+- **Primary navigation (five top-level items):** Home, **About Us ▾**, **Ministries ▾**, **Media & Events ▾**, Contact Us. Related pages live in dropdown sub-navigations so the header stays uncluttered: About Us (About Us, Pastorate), Ministries (Ministries, Departments, House Fellowship Centres) and Media & Events (Events, Sermons, Gallery). The parent section stays marked active on any child page; every page is also one click away in the footer.
+- **No arrows on major buttons:** every button and CTA (Giving, Plan Your Visit, Learn More, Open in Google Maps, Explore Departments, Read profile, etc.) is text-only — no trailing arrow icons or `→` characters. Brand marks such as the YouTube, Instagram and Telegram icons are kept.
 - **Giving** is a secondary outline button next to the green **Plan Your Visit** button — Giving is the header button only (not in the main link row), and every page is also listed in the footer.
 - **Plan Your Visit** always links to `/contact/#plan-your-visit` and never carries an arrow.
 - Desktop navigation is shown from **1280 px** (`xl`) upward. Below that, a **hamburger drawer** lists every page, shows the Ministries sub-links inline, includes Giving, Plan Your Visit, Watch Live on YouTube and all social icons. Escape closes the menu; clicking a link navigates and closes it.
@@ -43,7 +44,7 @@ Exactly **eleven pages** plus a branded 404 page:
 
 | Item | Status | Where it lives |
 | --- | --- | --- |
-| Official logo | **Supplied** — used on a white chip in header and footer, never recreated, distorted or cropped | `public/images/logo/rccg-living-seed-logo.jpg` |
+| Official logo | **Supplied** — the newer artwork, shown in a white **circular** tile in header and footer with a light saturation/contrast boost (`.logo-vivid`), never recreated, distorted or cropped; favicons regenerated from it | `public/images/logo/rccg-living-seed-logo.jpg`, `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico` |
 | 24 church photographs | **Supplied** — 9 in the homepage preview (8 featured + 1 fill), all 24 in the gallery | `public/images/gallery/` + `data/gallery.ts` |
 | Hero photo | **Supplied** — `hero-background.jpg`, blurred and full-bleed behind the hero text; also in the gallery | `public/images/homepage/` + `data/site.ts` (`images.hero`) |
 | Welcome photo | **Supplied** | `public/images/homepage/welcome-praise.jpg` + `data/site.ts` (`images.welcome`) |
@@ -55,7 +56,8 @@ Exactly **eleven pages** plus a branded 404 page:
 | Gallery Telegram link | **Supplied** — used by every "view more pictures" CTA | `data/site.ts` (`galleryTelegramUrl`) |
 | Map pin (“RCCG LSC Ota”) | **Supplied** — exact coordinates, embedded map and shared link | `data/site.ts` (`map`) |
 | Quote | **Supplied** — homepage quote band + footer | `components/home/quote-band.tsx`, `components/layout/footer.tsx` |
-| Street address, phone, email, WhatsApp | **Awaiting confirmation** — honest "coming soon" notes are shown | `data/site.ts` (`contact`) |
+| Street address | **Supplied** — 2nd Floor, Gateway Mortgage Bank Building, Estate Bus Stop, Ota, Ogun State | `data/site.ts` (`contact.streetAddress`) |
+| Phone, email, WhatsApp | **Awaiting confirmation** — honest "coming soon" notes are shown | `data/site.ts` (`contact`) |
 | Pastorate names, positions, photos, bios | **Awaiting confirmation** — marked placeholders | `data/pastorate.ts` |
 | Ministries / departments list | **Awaiting confirmation** — marked placeholders | `data/ministries.ts`, `app/departments/page.tsx` |
 | House fellowship centre names, addresses, meeting days, leaders | **Awaiting confirmation** — honest "directory coming soon" notice | `app/house-fellowship/page.tsx` |
@@ -76,7 +78,7 @@ Exactly **eleven pages** plus a branded 404 page:
 - **React 19.3.1** and **TypeScript 5.9**
 - **Tailwind CSS 4** (via `@tailwindcss/postcss`)
 - **lucide-react** for icons, with a small custom `components/ui/brand-icons.tsx` for social/brand marks (including Telegram)
-- **Google Fonts** loaded through `next/font/google`: **Bricolage Grotesque** (display / headings) and **Figtree** (body)
+- **Google Fonts** loaded through `next/font/google`: **Bricolage Grotesque** (display / headings) and **Figtree** (body), on an **18px base scale** (`html { font-size: 112.5% }`) so body copy, buttons and headings meet comfortable web/accessibility sizing
 - No database, no server runtime, no tracking scripts, no payment processing
 
 ### Brand palette (defined in `app/globals.css`)
@@ -160,7 +162,7 @@ Both values are **build-time** values: after changing them, run `npm run build` 
 │  ├─ icon.png, apple-icon.png# Favicons generated from the official logo
 │  └─ favicon.ico
 ├─ components/
-│  ├─ layout/                 # header.tsx (navy sticky nav, Ministries dropdown, mobile drawer), footer.tsx
+│  ├─ layout/                 # header.tsx (navy sticky nav, 3 dropdown sub-menus, mobile drawer), footer.tsx
 │  ├─ home/                   # hero, welcome-section, quote-band, vision-mission-section, services-section,
 │  │                          # pastorate-preview, ministries-preview, gallery-preview,
 │  │                          # giving-invitation, visit-cta (with map pin)
@@ -207,7 +209,7 @@ Open `data/site.ts`. Everything is plain TypeScript with comments.
 
 ```ts
 contact: {
-  streetAddress: "", // e.g. "12 Example Street, Ijoko Road"
+  streetAddress: "2nd Floor, Gateway Mortgage Bank Building, Estate Bus Stop",
   city: "Ota",
   state: "Ogun State",
   country: "Nigeria",
@@ -249,7 +251,7 @@ map: {
 
 ### Navigation
 
-- `navItems` — the primary navigation. The **Ministries** entry carries `children` (Ministries overview, Departments, House Fellowship Centres), which renders as the desktop dropdown and as inline links in the mobile drawer.
+- `navItems` — the primary navigation, deliberately kept to **five top-level items** (Home, About Us, Ministries, Media & Events, Contact Us). **About Us**, **Ministries** and **Media & Events** carry `children`, which render as desktop dropdowns and as inline links in the mobile drawer: About Us → About Us, Pastorate; Ministries → Ministries, Departments, House Fellowship Centres; Media & Events → Events, Sermons, Gallery. The group label link points to its overview/first page (About Us → `/about/`, Ministries → `/ministries/`, Media & Events → `/events/`). Footer navigation (`footerNavItems`) still lists every page flat.
 - `footerNavItems` — the flat list of all eleven pages used in the footer.
 - `givingNavItem` — the Giving destination used by the header's secondary button (the header itself links directly to `/giving/`).
 
@@ -265,7 +267,7 @@ All images live in `public/images/`. With static export, images are served as-is
 
 | What | File / field | Notes |
 | --- | --- | --- |
-| Official logo | `public/images/logo/rccg-living-seed-logo.jpg` (510 × 510) | Replace with a higher-resolution square version if supplied, keeping it uncropped. The header/footer logo is always shown on a white chip. Update `siteConfig.logo.width/height` in `data/site.ts` and regenerate `app/favicon.ico`, `app/icon.png` (128 × 128) and `app/apple-icon.png` (180 × 180) from the new logo. |
+| Official logo | `public/images/logo/rccg-living-seed-logo.jpg` (510 × 510) | Replace with a higher-resolution square version if supplied, keeping it uncropped. The header/footer logo is shown as a **circular** white tile with a light boost (`saturate(1.45) contrast(1.1) brightness(1.03)` via `.logo-vivid` in `app/globals.css`). Update `siteConfig.logo.width/height` in `data/site.ts` and regenerate `app/favicon.ico` (16/32/48 PNG entries), `app/icon.png` (128 × 128, circular) and `app/apple-icon.png` (180 × 180) from the new logo. |
 | Social sharing image | `public/images/og/rccg-living-seed-ota-og.png` (1200 × 630) | Shown when the site is shared on WhatsApp, Facebook, X, etc. Replace with an updated 1200 × 630 PNG. Its path is referenced once in `lib/seo.ts`. |
 | Hero photo | `public/images/homepage/hero-background.jpg` | Path in `siteConfig.images.hero`. It is displayed full-bleed, blurred (via CSS) and slowly panned behind the hero text; a bright, wide landscape photo works best. It is also in the gallery. |
 | Welcome photo | `public/images/homepage/welcome-praise.jpg` | Path in `siteConfig.images.welcome` (portrait-friendly frame). |
@@ -431,7 +433,7 @@ export const givingDetails = {
 ## 10. SEO, metadata and accessibility
 
 - **Per-page metadata** is built with `createPageMetadata()` in `lib/seo.ts`: unique title, description, canonical URL, Open Graph and Twitter card. The layout adds a title template (`%s | RCCG Living Seed Church, Ota`).
-- **Structured data** in `app/layout.tsx` is a JSON-LD `@graph` with `Church` (name, alternate name "Seed Arena", location in Ota, Ogun State, Nigeria, logo, `hasMap` pointing to the church's shared map pin, and a `sameAs` list of the official social channels including YouTube and Telegram) and `WebSite`. It contains only verified information; no invented address, phone number or founding date.
+- **Structured data** in `app/layout.tsx` is a JSON-LD `@graph` with `Church` (name, alternate name "Seed Arena", address now including the confirmed street address "2nd Floor, Gateway Mortgage Bank Building, Estate Bus Stop" in Ota, Ogun State, Nigeria, logo, `hasMap` pointing to the church's shared map pin, and a `sameAs` list of the official social channels including YouTube and Telegram) and `WebSite`. It contains only verified information; phone, email and founding date are still omitted until confirmed.
 - **`app/sitemap.ts`** lists the eleven pages; **`app/robots.ts`** points to the sitemap. Both use `NEXT_PUBLIC_SITE_URL`.
 - **Favicons:** `app/favicon.ico`, `app/icon.png` (128 × 128) and `app/apple-icon.png` (180 × 180), generated from the official logo. The browser theme colour is navy (`#0B2444`).
 - **Open Graph image:** `public/images/og/rccg-living-seed-ota-og.png` (1200 × 630).
@@ -481,18 +483,21 @@ The delivered build was verified with:
 - `npm run typecheck` — 0 TypeScript errors
 - `npm run lint` — 0 ESLint errors or warnings
 - `npm run build` — clean static export of every page and static file
-- **546 automated Playwright checks** on the default build (no form key) against the exported `out/` folder, plus **14 targeted checks** on a temporary build with a dummy Web3Forms key (empty-submit validation, exact POST payload, success state, error state), covering:
+- **594 automated Playwright checks** on the default build (no form key) against the exported `out/` folder, plus **14 targeted checks** on a temporary build with a dummy Web3Forms key (empty-submit validation, exact POST payload, success state, error state), covering:
   - All eleven pages load with HTTP 200, one `h1`, unique title/description, canonical URL, Open Graph/Twitter tags and JSON-LD
-  - All images load (including all 24 real gallery photos and 9 homepage preview photos), and the logo sits uncropped on a white chip
-  - Bricolage Grotesque headings and Figtree body text; navy header bar with no nav underlines; Giving + Plan Your Visit buttons with no arrow on Plan Your Visit
-  - Header CTA reaches `/contact/#plan-your-visit` and scrolls to the section; Ministries dropdown opens on hover, navigates to Departments and marks the parent section active; mobile drawer includes the sub-links, social icons and closes on navigation/Escape
+  - All images load (including all 24 real gallery photos and 9 homepage preview photos), and the new logo sits uncropped on a white **circular** tile with the vivid `saturate(...)` filter applied
+  - Bricolage Grotesque headings and Figtree body text on an **18px** root/base scale; navy header bar with no nav underlines; Giving + Plan Your Visit buttons
+  - The primary nav shows exactly five top-level items (Home, About Us, Ministries, Media & Events, Contact Us); About Us, Ministries and Media & Events open dropdowns on hover listing their child pages (About Us + Pastorate / Ministries, Departments, House Fellowship Centres / Events, Sermons, Gallery); hovering shows a clear state without underline
+  - No arrow icons or `→` characters remain in buttons or main copy on any page
+  - Header CTA reaches `/contact/#plan-your-visit` and scrolls to the section; dropdown links navigate (e.g. Departments) and mark the parent section active; mobile drawer includes the sub-links, social icons and closes on navigation/Escape
   - Homepage hero photo is blurred, full-bleed and animated behind hero text; headline, welcome copy, quote (homepage + footer), Vision & Mission, confirmed service times and gallery count are checked
   - Gallery Telegram CTAs open in a new tab; the exact YouTube channel URL is used and the old live-video ID appears nowhere
   - Contact and homepage map embeds use “RCCG LSC Ota” at `6.6812873, 3.2032295`; “Open in Google Maps” uses the exact shared pin link and opens in a new tab
   - Events, Departments and House Fellowship pages show honest "coming soon" notices with no invented events, department names, addresses or meeting days; Sermons page explains the YouTube channel and shows the notes placeholder
   - Internal links resolve, including every `#anchor` target
   - Gallery category filters (24 photos across the five populated categories), lightbox open/next/previous/keyboard/backdrop close
-  - Contact form inactive notice, no `<form>` rendered without a key, honest "coming soon" text, no invented street address/phone/email
+  - Contact page, footer and JSON-LD show the confirmed street address (2nd Floor, Gateway Mortgage Bank Building, Estate Bus Stop, Ota, Ogun State, Nigeria) and the old address-pending notes are gone
+  - Contact form inactive notice, no `<form>` rendered without a key, honest "coming soon" text for phone/email/WhatsApp
   - Giving page has no bank details, no copy buttons and no payment inputs while unconfigured
   - Reduced-motion mode disables hero animation, leaves no section hidden and turns off smooth scrolling
   - No horizontal overflow at 360, 390, 768, 1024, 1280 and 1440 px widths
@@ -517,7 +522,6 @@ When these are confirmed, update the relevant data file or page and rebuild:
 - [ ] Confirmed list of ministries / departments / units, descriptions and optional photos
 - [ ] House fellowship centre directory: centre names, meeting days and times, host locations and leaders
 - [ ] Confirmed special events and programmes: titles, dates, times, venues and descriptions
-- [ ] Full street address (the map pin is confirmed, but the full street address shown in text is not)
 - [ ] Official phone number, email address and WhatsApp line
 - [ ] Verified giving details: bank name, account name, account number and any approved other channels
 - [ ] Approved fuller statement of faith and founding history / milestones

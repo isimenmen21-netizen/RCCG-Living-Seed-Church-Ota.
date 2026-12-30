@@ -1,4 +1,4 @@
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { ButtonLink } from "@/components/ui/button-link";
 
@@ -54,7 +54,7 @@ export function VisitCta() {
             <ButtonLink href="/contact/#plan-your-visit" variant="primary">
               Plan Your Visit
             </ButtonLink>
-            <ButtonLink href="/contact/" variant="outline" withArrow>
+            <ButtonLink href="/contact/" variant="outline">
               Contact Us
             </ButtonLink>
           </div>
@@ -89,7 +89,6 @@ export function VisitCta() {
               >
                 Open in Google Maps
                 <span className="sr-only">(opens in a new tab)</span>
-                <ArrowUpRight aria-hidden="true" className="size-4" />
               </a>
             </div>
           </div>

@@ -112,7 +112,6 @@ export function GivingDetails() {
             <ButtonLink
               href="/contact/"
               variant="primary"
-              withArrow
             >
               Contact the Church
             </ButtonLink>

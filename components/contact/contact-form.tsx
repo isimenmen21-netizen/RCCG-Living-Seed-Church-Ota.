@@ -146,7 +146,6 @@ export function ContactForm() {
                 href={whatsappUrl}
                 variant={siteConfig.contact.email ? "outline" : "primary"}
                 icon={<MessageCircle aria-hidden="true" className="size-4" />}
-                withArrow
               >
                 Message us on WhatsApp
               </ButtonLink>

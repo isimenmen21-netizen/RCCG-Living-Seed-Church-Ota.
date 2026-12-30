@@ -71,7 +71,6 @@ export default function PastoratePage() {
                   href="/contact/"
                   variant="outline"
                   size="sm"
-                  withArrow
                   className="mt-4"
                 >
                   Contact the Church
@@ -137,7 +136,6 @@ export default function PastoratePage() {
                 <ButtonLink
                   href="/ministries/"
                   variant="outline-light"
-                  withArrow
                 >
                   Explore Our Ministries
                 </ButtonLink>

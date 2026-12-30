@@ -31,6 +31,12 @@
 
 @layer base {
   html {
+    /*
+     * 112.5% sets the rem base to 18px (the comfortable web/accessibility
+     * standard) so body copy and every rem-based heading scale up together
+     * from the previous 16px baseline.
+     */
+    font-size: 112.5%;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
@@ -88,6 +94,11 @@
 }
 
 @layer components {
+  /* Keeps the supplied logo crisp and colourful on the white circular tile. */
+  .logo-vivid {
+    filter: saturate(1.45) contrast(1.1) brightness(1.03);
+  }
+
   .container-page {
     width: 100%;
     max-width: 80rem;

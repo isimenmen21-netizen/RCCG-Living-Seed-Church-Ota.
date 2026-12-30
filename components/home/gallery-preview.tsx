@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Images } from "lucide-react";
+import { Images } from "lucide-react";
 import {
   getCategoryLabel,
   getFeaturedGalleryImages,
@@ -37,7 +37,7 @@ export function GalleryPreview() {
             description="A glimpse of God's goodness among us — from worship and thanksgiving to serving our community together."
           />
           <div className="flex shrink-0 flex-col gap-3 self-start sm:flex-row lg:self-auto">
-            <ButtonLink href="/gallery/" variant="outline" withArrow>
+            <ButtonLink href="/gallery/" variant="outline">
               View Gallery
             </ButtonLink>
             <ButtonLink
@@ -72,12 +72,6 @@ export function GalleryPreview() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-brand-blue-ink/85 via-brand-blue-ink/5 to-transparent"
               />
-              <span
-                aria-hidden="true"
-                className="absolute top-4 right-4 inline-flex size-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition-colors duration-300 group-hover:bg-white group-hover:text-brand-blue-deep"
-              >
-                <ArrowUpRight className="size-4" />
-              </span>
               <span className="absolute inset-x-0 bottom-0 block p-5 sm:p-6">
                 <span className="block text-[0.65rem] font-extrabold tracking-[0.16em] text-brand-yellow uppercase">
                   {getCategoryLabel(image.category)}
@@ -102,7 +96,6 @@ export function GalleryPreview() {
           >
             Telegram media channel
             <span className="sr-only">(opens in a new tab)</span>
-            <ArrowUpRight aria-hidden="true" className="size-3.5" />
           </a>
           .
         </p>

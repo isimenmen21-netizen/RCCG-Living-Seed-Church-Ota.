@@ -48,7 +48,7 @@ export default function SermonsPage() {
           >
             Watch Live on YouTube
           </ButtonLink>
-          <ButtonLink href="#gatherings" variant="outline-light" withArrow>
+          <ButtonLink href="#gatherings" variant="outline-light">
             See Gathering Times
           </ButtonLink>
         </div>
@@ -137,7 +137,7 @@ export default function SermonsPage() {
               >
                 Watch on YouTube
               </ButtonLink>
-              <ButtonLink href="/contact/" variant="outline" withArrow>
+              <ButtonLink href="/contact/" variant="outline">
                 Ask a Question
               </ButtonLink>
             </div>

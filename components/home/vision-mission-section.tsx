@@ -118,7 +118,6 @@ export function VisionMissionSection({
             <ButtonLink
               href="/about/#vision-mission"
               variant="outline-light"
-              withArrow
             >
               More About Our Church
             </ButtonLink>

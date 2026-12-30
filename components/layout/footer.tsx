@@ -194,7 +194,6 @@ export function Footer() {
                 className="mt-3 inline-flex items-center gap-1.5 rounded text-sm font-bold text-white transition-colors hover:text-brand-yellow"
               >
                 Giving Information
-                <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>

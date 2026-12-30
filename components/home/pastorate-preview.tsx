@@ -28,7 +28,6 @@ export function PastoratePreview() {
           <ButtonLink
             href="/pastorate/"
             variant="outline"
-            withArrow
             className="shrink-0 self-start lg:self-auto"
           >
             View All Pastorate

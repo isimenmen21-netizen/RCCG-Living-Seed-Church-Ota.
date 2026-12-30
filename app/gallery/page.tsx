@@ -101,7 +101,6 @@ export default function GalleryPage() {
                   <ButtonLink
                     href={instagram.href}
                     variant="primary"
-                    withArrow
                     className="mt-6"
                   >
                     Follow us on Instagram
