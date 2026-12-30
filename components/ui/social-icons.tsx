@@ -3,6 +3,7 @@ import { socialLinks, type SocialIconName } from "@/data/site";
 import {
   FacebookIcon,
   InstagramIcon,
+  TelegramIcon,
   TikTokIcon,
   XBrandIcon,
   YouTubeIcon,
@@ -17,6 +18,7 @@ const iconMap: Record<
   x: XBrandIcon,
   tiktok: TikTokIcon,
   youtube: YouTubeIcon,
+  telegram: TelegramIcon,
 };
 
 type SocialIconLinksProps = {

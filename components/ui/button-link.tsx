@@ -19,6 +19,8 @@ type ButtonLinkProps = {
   icon?: ReactNode;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
   ariaLabel?: string;
+  /** Marks the link as the current page for navigation highlighting. */
+  currentPage?: boolean;
 };
 
 export function ButtonLink({
@@ -31,6 +33,7 @@ export function ButtonLink({
   icon,
   onClick,
   ariaLabel,
+  currentPage = false,
 }: ButtonLinkProps) {
   const classes = [
     "btn",
@@ -77,6 +80,7 @@ export function ButtonLink({
       className={classes}
       onClick={onClick}
       aria-label={ariaLabel}
+      aria-current={currentPage ? "page" : undefined}
     >
       {content}
     </Link>

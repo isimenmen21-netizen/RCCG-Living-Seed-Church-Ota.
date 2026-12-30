@@ -196,7 +196,7 @@ export function GalleryGrid({ images }: GalleryGridProps) {
               type="button"
               onClick={() => setActiveIndex(index)}
               aria-label={`Open larger view: ${image.caption}`}
-              className={`group relative block w-full overflow-hidden rounded-[1.5rem] bg-brand-mist text-left shadow-card transition-shadow duration-300 hover:shadow-lift ${
+              className={`group relative block w-full overflow-hidden rounded-[1.5rem] bg-brand-mist text-left shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift ${
                 aspectClasses[image.aspect ?? "landscape"]
               }`}
             >

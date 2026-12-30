@@ -8,35 +8,59 @@ Built with Next.js (App Router) and exported as plain HTML, CSS and JavaScript, 
 
 ## 1. What is in the site
 
-Exactly **seven pages** plus a branded 404 page:
+Exactly **eleven pages** plus a branded 404 page:
 
 | Page | Route | Contents |
 | --- | --- | --- |
-| Home | `/` | Hero, Welcome, Vision & Mission preview, Weekly Services, Pastorate preview, Ministries preview, Gallery preview, Giving invitation, final invitation |
-| About Us | `/about/` | Who we are, RCCG Vision & Mission, beliefs (introduction + notice), core values, history placeholder |
+| Home | `/` | Blurred full-bleed photo hero with a word marquee (Worship · The Word · Prayer · Fellowship · Community · Purpose), Welcome, quote band, RCCG Vision & Mission preview, Weekly Services, Pastorate preview, Ministries preview, Gallery preview (9 photos + Telegram CTA), Giving invitation, final Visit CTA with the church's Google Map pin |
+| About Us | `/about/` | Who we are, RCCG Vision & Mission (verbatim), beliefs (introduction + notice), seven core values, history placeholder |
 | Pastorate | `/pastorate/` | Clearly marked placeholder profile cards until official profiles are supplied |
-| Ministries | `/ministries/` | Clearly marked placeholder cards until official ministries are supplied |
-| Gallery | `/gallery/` | Filterable masonry gallery of 21 supplied church photographs with an accessible lightbox |
+| Ministries | `/ministries/` | Clearly marked placeholder cards until the official ministries are supplied, plus links to Departments and House Fellowship Centres |
+| Departments | `/departments/` | "Department list coming soon" notice and three clearly marked placeholder cards until the confirmed list is supplied; links to Ministries and House Fellowship Centres |
+| House Fellowship Centres | `/house-fellowship/` | "Centre directory coming soon" notice, three fellowship value cards (Fellowship, Prayer and the Word, Care and support), links to Contact and Ministries |
+| Events | `/events/` | Honest "Event calendar coming soon" notice, the confirmed weekly gatherings, social CTA and a link to the map pin |
+| Sermons | `/sermons/` | Messages shared on the official YouTube channel, **Watch Live on YouTube** buttons, sermon notes/archive placeholder and gathering times |
+| Gallery | `/gallery/` | Filterable masonry gallery of **24** supplied church photographs with an accessible lightbox, plus **Telegram** "view more pictures" CTAs |
 | Giving | `/giving/` | Why we give, giving categories, Scripture, verified giving channels (currently a "coming soon" notice) |
-| Contact Us | `/contact/` | Contact details, enquiry form, map, **Plan Your Visit** section (`#plan-your-visit`) |
+| Contact Us | `/contact/` | Contact details, enquiry form, exact church map pin (`#find-us`) and **Plan Your Visit** (`#plan-your-visit`) |
 
-The header CTA **PLAN YOUR VISIT** always links to `/contact/#plan-your-visit`.
+### Header, navigation and motion
+
+- **Navy header bar** (`#0B2444`) with white text, a white logo chip, no underlines, clear hover/active states (active page gets a soft pill and yellow dot), and a subtle green → turquoise → yellow gradient rule along the bottom.
+- **Primary navigation:** Home, About Us, Pastorate, Ministries ▾, Events, Sermons, Gallery, Contact Us. **Ministries** opens a dropdown containing the Ministries overview, Departments and House Fellowship Centres. The parent stays marked active on any child page.
+- **Giving** is a secondary outline button next to the green **Plan Your Visit** button — Giving is the header button only (not in the main link row), and every page is also listed in the footer.
+- **Plan Your Visit** always links to `/contact/#plan-your-visit` and never carries an arrow.
+- Desktop navigation is shown from **1280 px** (`xl`) upward. Below that, a **hamburger drawer** lists every page, shows the Ministries sub-links inline, includes Giving, Plan Your Visit, Watch Live on YouTube and all social icons. Escape closes the menu; clicking a link navigates and closes it.
+- **Animations:** hero text rises in, the blurred hero photo slowly pans, floating/pulsing/spinning decor, an edge-to-edge word marquee, dropdown/menu transitions, hover lifts and scroll reveals/staggered cards driven by `components/motion/motion-provider.tsx` (IntersectionObserver). `prefers-reduced-motion` turns all motion off and shows every section; content is fully visible without JavaScript as well.
+
+### Design details supplied by the church
+
+- **Quote** (verbatim, shown in the homepage quote band and in the footer): *“We are big enough to accommodate you and small enough to know you.”*
+- **Gallery Telegram CTA:** “view more pictures” on Telegram — `https://t.me/lscotamediadepartment` (opens in a new tab). It appears in the homepage Gallery preview and at the top and bottom of the Gallery page.
+- **Google Map pin:** “RCCG LSC Ota” at `6.6812873, 3.2032295`, shared link `https://maps.app.goo.gl/gr8M6RPZC5ykjRyZA`. The embedded map is shown on the Contact page (`#find-us`) and in the homepage final Visit CTA, and the shared link is used in the site's structured data (`hasMap`).
 
 ### Content status at a glance
 
 | Item | Status | Where it lives |
 | --- | --- | --- |
-| Official logo | **Supplied** — used in header and footer, never recreated, distorted or cropped | `public/images/logo/rccg-living-seed-logo.jpg` |
-| 21 church photographs | **Supplied** — 6 featured in the homepage preview, all 21 in the gallery | `public/images/gallery/` + `data/gallery.ts` |
-| Hero & Welcome photos | **Supplied** (chosen from the photo set) | `public/images/homepage/` + `data/site.ts` |
+| Official logo | **Supplied** — used on a white chip in header and footer, never recreated, distorted or cropped | `public/images/logo/rccg-living-seed-logo.jpg` |
+| 24 church photographs | **Supplied** — 9 in the homepage preview (8 featured + 1 fill), all 24 in the gallery | `public/images/gallery/` + `data/gallery.ts` |
+| Hero photo | **Supplied** — `hero-background.jpg`, blurred and full-bleed behind the hero text; also in the gallery | `public/images/homepage/` + `data/site.ts` (`images.hero`) |
+| Welcome photo | **Supplied** | `public/images/homepage/welcome-praise.jpg` + `data/site.ts` (`images.welcome`) |
 | Welcome message, Hero headline | **Supplied** | `components/home/hero.tsx`, `components/home/welcome-section.tsx` |
 | RCCG Vision & Mission | **Supplied** — reproduced word for word | `data/about.ts` |
-| Weekly services | **Confirmed only**: Sun Workers Meeting 7–8 AM, Sunday School 8–9 AM, Main Service 9–11 AM; Wed Bible Study from 6 PM | `data/services.ts` |
-| YouTube channel | **Supplied** — every "Watch Live on YouTube" button points to it | `data/site.ts` (`youtube`) |
-| Instagram, Facebook, X, TikTok, YouTube | **Supplied** — all open in a new tab | `data/site.ts` (`socialLinks`) |
+| Weekly services | **Confirmed only**: Sun Workers Meeting 7–8 AM, Sunday School 8–9 AM, Main Service 9–11 AM; Wed Bible Study from 6:00 PM | `data/services.ts` |
+| YouTube channel | **Supplied** — `https://youtube.com/@rccglscota?si=FokR4mcCDbans6mq`; every "Watch Live on YouTube" button and the Sermons page use it | `data/site.ts` (`youtube`) |
+| Instagram, Facebook, X, TikTok, YouTube, Telegram | **Supplied** — all open in a new tab | `data/site.ts` (`socialLinks`) |
+| Gallery Telegram link | **Supplied** — used by every "view more pictures" CTA | `data/site.ts` (`galleryTelegramUrl`) |
+| Map pin (“RCCG LSC Ota”) | **Supplied** — exact coordinates, embedded map and shared link | `data/site.ts` (`map`) |
+| Quote | **Supplied** — homepage quote band + footer | `components/home/quote-band.tsx`, `components/layout/footer.tsx` |
 | Street address, phone, email, WhatsApp | **Awaiting confirmation** — honest "coming soon" notes are shown | `data/site.ts` (`contact`) |
 | Pastorate names, positions, photos, bios | **Awaiting confirmation** — marked placeholders | `data/pastorate.ts` |
-| Ministries / departments list | **Awaiting confirmation** — marked placeholders | `data/ministries.ts` |
+| Ministries / departments list | **Awaiting confirmation** — marked placeholders | `data/ministries.ts`, `app/departments/page.tsx` |
+| House fellowship centre names, addresses, meeting days, leaders | **Awaiting confirmation** — honest "directory coming soon" notice | `app/house-fellowship/page.tsx` |
+| Special events and dates | **Awaiting confirmation** — honest "calendar coming soon" notice | `app/events/page.tsx` |
+| Sermon notes, series archive, transcripts | **Awaiting confirmation** — honest placeholder notice | `app/sermons/page.tsx` |
 | Giving bank / payment details | **Awaiting confirmation** — honest notice, no account numbers, no payment gateway | `data/giving.ts` |
 | Fuller statement of faith, founding history | **Awaiting confirmation** — honest notices | `data/about.ts` |
 | Contact form delivery | **Not configured yet** — inactive notice shown until a Web3Forms key is added (see §8) | `.env.local` |
@@ -51,24 +75,27 @@ The header CTA **PLAN YOUR VISIT** always links to `/contact/#plan-your-visit`.
 - **Next.js 16.5.3** (App Router, `output: "export"`, `trailingSlash: true`)
 - **React 19.3.1** and **TypeScript 5.9**
 - **Tailwind CSS 4** (via `@tailwindcss/postcss`)
-- **lucide-react** for icons, with a small custom `components/ui/brand-icons.tsx` for social/brand marks
-- **Google Fonts** loaded through `next/font/google`: Fraunces (display) and Manrope (body)
+- **lucide-react** for icons, with a small custom `components/ui/brand-icons.tsx` for social/brand marks (including Telegram)
+- **Google Fonts** loaded through `next/font/google`: **Bricolage Grotesque** (display / headings) and **Figtree** (body)
 - No database, no server runtime, no tracking scripts, no payment processing
 
 ### Brand palette (defined in `app/globals.css`)
 
 | Token | Hex |
 | --- | --- |
+| Navy (header, footer, hero overlays, dark cards) | `#0B2444` |
+| Navy Soft | `#12335F` |
 | Deep Blue | `#315073` |
 | Green | `#269B55` |
 | Turquoise | `#22B8B5` |
 | Purple | `#A6207D` |
 | Orange | `#F19837` |
 | Golden Yellow | `#F5D13C` |
+| Cream | `#FBF8F2` |
 | Light Grey / Mist | `#F4F6F8` |
 | White | `#FFFFFF` |
 
-Deep blue and green carry most of the design, with the other colours used as accents.
+Navy, deep blue and green carry most of the design, with the other colours used as accents.
 
 ---
 
@@ -115,47 +142,52 @@ Both values are **build-time** values: after changing them, run `npm run build` 
 ```text
 .
 ├─ app/
-│  ├─ layout.tsx              # Root layout: fonts, metadata, OG/Twitter, JSON-LD, header/footer
-│  ├─ globals.css             # Tailwind 4 theme tokens, base styles, shared component classes
-│  ├─ page.tsx                # Home (nine sections in the required order)
+│  ├─ layout.tsx              # Root layout: fonts, metadata, OG/Twitter, JSON-LD, header/footer, MotionProvider
+│  ├─ globals.css             # Tailwind 4 theme tokens (incl. navy/cream), base styles, animations, shared classes
+│  ├─ page.tsx                # Home (hero, welcome, quote, vision, services, previews, giving, visit CTA)
 │  ├─ about/page.tsx          # About Us
 │  ├─ pastorate/page.tsx      # Pastorate
-│  ├─ ministries/page.tsx     # Ministries
-│  ├─ gallery/page.tsx        # Gallery
+│  ├─ ministries/page.tsx     # Ministries + links to Departments and House Fellowship Centres
+│  ├─ departments/page.tsx    # Departments (placeholder cards)
+│  ├─ house-fellowship/page.tsx # House Fellowship Centres (directory coming soon)
+│  ├─ events/page.tsx         # Events (calendar coming soon + weekly gatherings)
+│  ├─ sermons/page.tsx        # Sermons (YouTube channel + notes placeholder)
+│  ├─ gallery/page.tsx        # Gallery (24 photos + Telegram CTAs)
 │  ├─ giving/page.tsx         # Giving
-│  ├─ contact/page.tsx        # Contact Us + #plan-your-visit
+│  ├─ contact/page.tsx        # Contact Us + #find-us map + #plan-your-visit
 │  ├─ not-found.tsx           # Branded 404 page
 │  ├─ sitemap.ts, robots.ts   # Generated on build using NEXT_PUBLIC_SITE_URL
 │  ├─ icon.png, apple-icon.png# Favicons generated from the official logo
 │  └─ favicon.ico
 ├─ components/
-│  ├─ layout/                 # header.tsx (sticky nav + mobile drawer), footer.tsx
-│  ├─ home/                   # hero, welcome-section, vision-mission-section, services-section,
+│  ├─ layout/                 # header.tsx (navy sticky nav, Ministries dropdown, mobile drawer), footer.tsx
+│  ├─ home/                   # hero, welcome-section, quote-band, vision-mission-section, services-section,
 │  │                          # pastorate-preview, ministries-preview, gallery-preview,
-│  │                          # giving-invitation, visit-cta
+│  │                          # giving-invitation, visit-cta (with map pin)
+│  ├─ motion/                 # motion-provider.tsx (scroll reveals / staggered cards, reduced-motion aware)
 │  ├─ services/               # service-overview.tsx (Sunday, Wednesday, Online cards)
 │  ├─ pastorate/              # pastorate-grid.tsx
 │  ├─ ministries/             # ministry-grid.tsx
-│  ├─ gallery/                # gallery-grid.tsx (filters + dialog lightbox), gallery-preview.tsx
+│  ├─ gallery/                # gallery-grid.tsx (filters + dialog lightbox)
 │  ├─ giving/                 # giving-details.tsx (verified details + copy buttons), giving-invitation.tsx
 │  ├─ contact/                # contact-form.tsx (Web3Forms / inactive notice)
 │  └─ ui/                     # button-link, logo, page-hero, section-heading, social-icons, brand-icons
 ├─ data/                      # ALL editable content lives here
-│  ├─ site.ts                 # Name, location, URLs, logo, hero/welcome photos, contact, socials, YouTube
+│  ├─ site.ts                 # Name, location, URLs, logo, hero/welcome photos, map, contact, socials, YouTube, nav
 │  ├─ services.ts             # Confirmed weekly service schedule
 │  ├─ about.ts                # Vision, mission, values, beliefs intro/notice, history placeholder
 │  ├─ pastorate.ts            # Official profiles (empty) + marked placeholders
 │  ├─ ministries.ts           # Official ministries (empty) + marked placeholders
-│  ├─ gallery.ts              # 21 gallery photos with captions, categories, alt text, layout hints
+│  ├─ gallery.ts              # 24 gallery photos with captions, categories, alt text, layout hints
 │  └─ giving.ts               # Giving categories, Scripture, verified giving details (empty)
 ├─ lib/
 │  └─ seo.ts                  # Shared metadata helper (canonical, Open Graph, Twitter)
 ├─ public/
 │  ├─ images/logo/            # Official logo (510 × 510 JPEG)
-│  ├─ images/homepage/        # hero-worship.jpg, welcome-praise.jpg
-│  ├─ images/gallery/         # 21 supplied photographs, descriptively named
-│  ├─ images/pastorate/       # Neutral placeholder portraits (used only while profiles are empty)
-│  ├─ images/ministries/      # Neutral placeholder artwork (used only while ministries are empty)
+│  ├─ images/homepage/        # hero-background.jpg (blurred hero photo), welcome-praise.jpg
+│  ├─ images/gallery/         # 24 supplied photographs, descriptively named
+│  ├─ images/pastorate/       # Neutral placeholder illustrations (used only while profiles are empty)
+│  ├─ images/ministries/      # Neutral placeholder illustrations (used only while ministries are empty)
 │  └─ images/og/              # rccg-living-seed-ota-og.png (1200 × 630 social sharing image)
 ├─ scripts/
 │  └─ fix-windows-export.mjs  # Post-build fix for Next static export on Windows
@@ -192,12 +224,34 @@ Leave a field as `""` until the church confirms it. What changes automatically w
 - **email** — becomes a `mailto:` link, and an "Email the Church" button appears in the inactive contact-form panel.
 - **whatsapp** — becomes a `https://wa.me/...` link on the Contact page and in the inactive contact-form panel.
 
-The map on the Contact page uses Google Maps' embed for "RCCG Living Seed Church, Ota, Ogun State, Nigeria". Once the exact address or a Google Maps place link is confirmed, update `mapQuery` (and `mapLinkUrl` if useful) at the top of `app/contact/page.tsx`.
+### Map pin
 
-### Social links & YouTube
+The church's verified Google Maps location lives in `siteConfig.map`:
 
-- `socialLinks` — label, handle, URL and icon for Instagram, Facebook, X, TikTok and YouTube. Rendered in the footer, mobile menu, Contact page and gallery CTA, always with `target="_blank" rel="noopener noreferrer"`.
-- `youtube.url` — the channel URL. `youtube.liveUrl` is used by **every** "Watch Live on YouTube" button (homepage hero card and Online card, mobile menu, Contact page "Plan Your Visit"). It currently points to the official channel supplied by the church. If a direct live-stream URL becomes available, change `liveUrl` only.
+```ts
+map: {
+  name: "RCCG LSC Ota",
+  shareUrl: "https://maps.app.goo.gl/gr8M6RPZC5ykjRyZA",
+  embedUrl:
+    "https://www.google.com/maps?q=RCCG%20LSC%20Ota&ll=6.6812873,3.2032295&z=17&output=embed",
+  latitude: 6.6812873,
+  longitude: 3.2032295,
+},
+```
+
+`embedUrl` is used by the map on the Contact page (`#find-us`) and the homepage Visit CTA; `shareUrl` powers every "Open in Google Maps" / "View on Google Maps" link and the `hasMap` value in the JSON-LD. If the pin is ever re-shared, update `shareUrl`, `embedUrl` and the coordinates together.
+
+### Social links, Telegram and YouTube
+
+- `socialLinks` — label, handle, URL and icon for Instagram, Facebook, X, TikTok, YouTube and Telegram. Rendered in the footer, mobile menu, Contact page and gallery CTA, always with `target="_blank" rel="noopener noreferrer"`.
+- `galleryTelegramUrl` — the Telegram link used by every "view more pictures" CTA (`https://t.me/lscotamediadepartment`).
+- `youtube.url` and `youtube.liveUrl` — both point to the official channel supplied by the church (`https://youtube.com/@rccglscota?si=FokR4mcCDbans6mq`). `liveUrl` is used by **every** "Watch Live on YouTube" button (homepage, mobile menu, Events, Sermons, Contact and footer). If a direct live-stream URL becomes available, change `liveUrl` only.
+
+### Navigation
+
+- `navItems` — the primary navigation. The **Ministries** entry carries `children` (Ministries overview, Departments, House Fellowship Centres), which renders as the desktop dropdown and as inline links in the mobile drawer.
+- `footerNavItems` — the flat list of all eleven pages used in the footer.
+- `givingNavItem` — the Giving destination used by the header's secondary button (the header itself links directly to `/giving/`).
 
 ### Site URL
 
@@ -211,10 +265,10 @@ All images live in `public/images/`. With static export, images are served as-is
 
 | What | File / field | Notes |
 | --- | --- | --- |
-| Official logo | `public/images/logo/rccg-living-seed-logo.jpg` (510 × 510) | Replace with a higher-resolution square version if supplied, keeping it uncropped on a light background. Update both `siteConfig.logo.width/height` in `data/site.ts` to match and regenerate `app/favicon.ico`, `app/icon.png` (128 × 128) and `app/apple-icon.png` (180 × 180) from the new logo. |
+| Official logo | `public/images/logo/rccg-living-seed-logo.jpg` (510 × 510) | Replace with a higher-resolution square version if supplied, keeping it uncropped. The header/footer logo is always shown on a white chip. Update `siteConfig.logo.width/height` in `data/site.ts` and regenerate `app/favicon.ico`, `app/icon.png` (128 × 128) and `app/apple-icon.png` (180 × 180) from the new logo. |
 | Social sharing image | `public/images/og/rccg-living-seed-ota-og.png` (1200 × 630) | Shown when the site is shared on WhatsApp, Facebook, X, etc. Replace with an updated 1200 × 630 PNG. Its path is referenced once in `lib/seo.ts`. |
-| Hero photo | `public/images/homepage/hero-worship.jpg` | Path in `siteConfig.images.hero`. A portrait-friendly crop works best (the hero frame is roughly 4:5). |
-| Welcome photo | `public/images/homepage/welcome-praise.jpg` | Path in `siteConfig.images.welcome` (landscape frame, roughly 4:3). |
+| Hero photo | `public/images/homepage/hero-background.jpg` | Path in `siteConfig.images.hero`. It is displayed full-bleed, blurred (via CSS) and slowly panned behind the hero text; a bright, wide landscape photo works best. It is also in the gallery. |
+| Welcome photo | `public/images/homepage/welcome-praise.jpg` | Path in `siteConfig.images.welcome` (portrait-friendly frame). |
 | Gallery photos | `public/images/gallery/*.jpg` + `data/gallery.ts` | See below. |
 | Pastorate photos | `public/images/pastorate/` + `data/pastorate.ts` | Official portraits are not supplied yet; add them with the profiles. |
 | Ministry photos | `public/images/ministries/` + `data/ministries.ts` | Optional images for ministry cards once the ministry list is confirmed. |
@@ -234,7 +288,7 @@ Each photo is one object in `galleryImages`:
   height: 719,
   aspect: "landscape",          // tile crop shape: "landscape" | "portrait" | "square"
   focalPoint: "center 38%",     // optional CSS object-position for the crop
-  featured: true,               // optional — shows in the homepage preview (up to 6)
+  featured: true,               // optional — shown in the homepage preview (up to 9)
 }
 ```
 
@@ -242,8 +296,9 @@ Categories (`galleryCategories`): `worship-services`, `church-programmes`, `spec
 
 - **Add a photo:** save the file in `public/images/gallery/`, add an entry to `galleryImages`, run the site and check the crop (`aspect`/`focalPoint`) and caption.
 - **Remove a photo:** delete its entry (and optionally the file).
-- **Reorder:** the gallery shows photos in array order; the homepage preview shows `featured: true` entries first.
-- **Current set:** all 21 supplied WhatsApp photographs were copied, descriptively renamed and given alt text, captions and categories. Several entries have `featured: true`; the homepage fills any remaining slots from the first photos in the list.
+- **Reorder:** the gallery shows photos in array order; the homepage preview shows `featured: true` entries first and fills any remaining slots (up to 9) from the first photos in the list.
+- **Current set:** **24** supplied church photographs (the original 21 plus the three newer `together-in-the-word`, `thanksgiving-worship` and `thanksgiving-congregation` photos), all with alt text, captions and categories. Eight are marked `featured` and ninth place is filled automatically.
+- **Telegram CTA:** the homepage preview and the top/bottom of the Gallery page link to `galleryTelegramUrl` for more pictures.
 
 > Always keep `alt` text meaningful: it is what visually impaired visitors and search engines read. Avoid identifying people by name or title unless the church has confirmed it is appropriate.
 
@@ -279,7 +334,7 @@ The Contact page uses [Web3Forms](https://web3forms.com), a free third-party for
 
 ### Weekly services (`data/services.ts`)
 
-`weeklyServices` feeds the homepage hero summary card, the "Come and worship with us" cards, the footer and the Contact "Plan Your Visit" section.
+`weeklyServices` feeds the homepage hero summary card, the "Come and worship with us" cards, the Events and Sermons gathering cards, the footer and the Contact "Plan Your Visit" section.
 
 ```ts
 { id: "bible-study", day: "Wednesday", name: "Bible Study", startTime: "6:00 PM" }
@@ -287,7 +342,7 @@ The Contact page uses [Web3Forms](https://web3forms.com), a free third-party for
 
 - Omit `endTime` when no finishing time is confirmed — the UI then shows **"From 6:00 PM"** (and the hero/footer summaries say "Bible Study from 6:00 PM").
 - Only add or change service times that the church has officially confirmed.
-- The three cards in `components/services/service-overview.tsx` are built around Sunday, Wednesday and Online worship. Adding a service on a new day would also need a new card.
+- The cards in `components/services/service-overview.tsx` are built around Sunday, Wednesday and Online worship. Adding a service on a new day would also need a new card.
 
 ### About Us (`data/about.ts` and `app/about/page.tsx`)
 
@@ -337,6 +392,22 @@ export const ministries: Ministry[] = [
 - When `ministries` has entries, the placeholders and notice disappear on the Ministries page and the homepage preview (first 3 entries).
 - Until a real ministry photo is available, you can omit the image or reuse a neutral placeholder path — just keep the alt text accurate.
 
+### Departments (`app/departments/page.tsx`)
+
+The page currently shows a "Department list coming soon" notice and three clearly marked placeholder cards ("Department name to be supplied"), plus links to Ministries and House Fellowship Centres. When the church supplies its confirmed department names, descriptions and joining steps, replace the placeholder cards in `app/departments/page.tsx` with real cards and remove the notice. Do not guess department names.
+
+### House Fellowship Centres (`app/house-fellowship/page.tsx`)
+
+The page explains what house fellowship centres are, shows three value cards (Fellowship, Prayer and the Word, Care and support) and a "Centre directory coming soon" notice. When the church supplies confirmed centre names, meeting days/times, host addresses and leaders, add them as a directory on this page (and remove the notice). Never publish a home address or meeting day that has not been confirmed.
+
+### Events (`app/events/page.tsx`)
+
+The page shows an "Event calendar coming soon" notice (no invented or dated events) alongside the confirmed weekly gatherings, a photo, social follow buttons and a link to the map pin. When special events are confirmed, add each one with its real title, date, time, venue and description, and remove the notice once at least one event is published.
+
+### Sermons (`app/sermons/page.tsx`)
+
+The page sends visitors to the official YouTube channel with **Watch Live on YouTube** buttons, explains that no sermon archive is hosted on the website yet, and shows a placeholder for sermon notes/series/transcripts plus the weekly gathering times. Update this page when a sermon archive, notes or transcripts are supplied.
+
 ### Giving (`data/giving.ts`)
 
 `givingDetails` is intentionally empty, so the Giving page shows a **"Verified giving details are on the way"** panel with Contact and Instagram buttons. There are **no** fake account numbers, no payment forms, no gateway and no redirect to a payment processor.
@@ -360,11 +431,11 @@ export const givingDetails = {
 ## 10. SEO, metadata and accessibility
 
 - **Per-page metadata** is built with `createPageMetadata()` in `lib/seo.ts`: unique title, description, canonical URL, Open Graph and Twitter card. The layout adds a title template (`%s | RCCG Living Seed Church, Ota`).
-- **Structured data** in `app/layout.tsx` is a JSON-LD `@graph` with `Church` (name, alternate name "Seed Arena", location in Ota, Ogun State, Nigeria, logo, and a `sameAs` list of the official social channels including YouTube) and `WebSite`. It contains only verified information; no invented address, phone number or founding date.
-- **`app/sitemap.ts`** lists the seven pages; **`app/robots.ts`** points to the sitemap. Both use `NEXT_PUBLIC_SITE_URL`.
-- **Favicons:** `app/favicon.ico`, `app/icon.png` (128 × 128) and `app/apple-icon.png` (180 × 180), generated from the official logo.
+- **Structured data** in `app/layout.tsx` is a JSON-LD `@graph` with `Church` (name, alternate name "Seed Arena", location in Ota, Ogun State, Nigeria, logo, `hasMap` pointing to the church's shared map pin, and a `sameAs` list of the official social channels including YouTube and Telegram) and `WebSite`. It contains only verified information; no invented address, phone number or founding date.
+- **`app/sitemap.ts`** lists the eleven pages; **`app/robots.ts`** points to the sitemap. Both use `NEXT_PUBLIC_SITE_URL`.
+- **Favicons:** `app/favicon.ico`, `app/icon.png` (128 × 128) and `app/apple-icon.png` (180 × 180), generated from the official logo. The browser theme colour is navy (`#0B2444`).
 - **Open Graph image:** `public/images/og/rccg-living-seed-ota-og.png` (1200 × 630).
-- **Accessibility:** semantic landmarks (`header`, `main`, `footer`, labelled `nav` elements), a skip link, one `h1` per page, visible focus styles, descriptive alt text, `aria-current="page"` navigation states, keyboard-accessible mobile menu (Escape closes) and gallery lightbox (Enter/Space opens, arrow keys browse, Escape closes), and `prefers-reduced-motion` support.
+- **Accessibility:** semantic landmarks (`header`, `main`, `footer`, labelled `nav` elements), a skip link, one `h1` per page, visible focus styles, descriptive alt text, `aria-current="page"` navigation states, keyboard-accessible Ministries dropdown (chevron button with `aria-expanded`/`aria-controls`, Escape closes), keyboard-accessible mobile menu (Escape closes, body scroll locked) and gallery lightbox (Enter/Space opens, arrow keys browse, Escape closes), and `prefers-reduced-motion` support.
 - After deploying to the final domain, set `NEXT_PUBLIC_SITE_URL`, rebuild, then submit the sitemap to Google Search Console and test the homepage in a social sharing debugger.
 
 ---
@@ -410,18 +481,23 @@ The delivered build was verified with:
 - `npm run typecheck` — 0 TypeScript errors
 - `npm run lint` — 0 ESLint errors or warnings
 - `npm run build` — clean static export of every page and static file
-- **264 automated Playwright checks** on the default build (no form key) against the exported `out/` folder, plus **14 targeted checks** on a temporary build with a dummy Web3Forms key (empty-submit validation, exact POST payload, success state, error state), covering:
-  - All seven pages load with HTTP 200, one `h1`, unique title/description, canonical URL, Open Graph/Twitter tags and JSON-LD
-  - All images load (home, about, pastorate, ministries, gallery, giving, contact), including the 21 real gallery photos
-  - Internal links resolve, including every `#anchor` target; header CTA reaches `/contact/#plan-your-visit` and scrolls to the section
-  - Header/footer logo link home and load; favicon and social sharing image are present
-  - Mobile menu (open, navigate, close, Escape), desktop active states, social links open in new tabs with `rel="noopener noreferrer"`
-  - Gallery category filters, photo counts, lightbox open/next/previous/keyboard/backdrop close
-  - Contact form inactive notice, no `<form>` rendered without a key, map embed, honest "coming soon" text, no invented street address/phone/email
+- **546 automated Playwright checks** on the default build (no form key) against the exported `out/` folder, plus **14 targeted checks** on a temporary build with a dummy Web3Forms key (empty-submit validation, exact POST payload, success state, error state), covering:
+  - All eleven pages load with HTTP 200, one `h1`, unique title/description, canonical URL, Open Graph/Twitter tags and JSON-LD
+  - All images load (including all 24 real gallery photos and 9 homepage preview photos), and the logo sits uncropped on a white chip
+  - Bricolage Grotesque headings and Figtree body text; navy header bar with no nav underlines; Giving + Plan Your Visit buttons with no arrow on Plan Your Visit
+  - Header CTA reaches `/contact/#plan-your-visit` and scrolls to the section; Ministries dropdown opens on hover, navigates to Departments and marks the parent section active; mobile drawer includes the sub-links, social icons and closes on navigation/Escape
+  - Homepage hero photo is blurred, full-bleed and animated behind hero text; headline, welcome copy, quote (homepage + footer), Vision & Mission, confirmed service times and gallery count are checked
+  - Gallery Telegram CTAs open in a new tab; the exact YouTube channel URL is used and the old live-video ID appears nowhere
+  - Contact and homepage map embeds use “RCCG LSC Ota” at `6.6812873, 3.2032295`; “Open in Google Maps” uses the exact shared pin link and opens in a new tab
+  - Events, Departments and House Fellowship pages show honest "coming soon" notices with no invented events, department names, addresses or meeting days; Sermons page explains the YouTube channel and shows the notes placeholder
+  - Internal links resolve, including every `#anchor` target
+  - Gallery category filters (24 photos across the five populated categories), lightbox open/next/previous/keyboard/backdrop close
+  - Contact form inactive notice, no `<form>` rendered without a key, honest "coming soon" text, no invented street address/phone/email
   - Giving page has no bank details, no copy buttons and no payment inputs while unconfigured
+  - Reduced-motion mode disables hero animation, leaves no section hidden and turns off smooth scrolling
   - No horizontal overflow at 360, 390, 768, 1024, 1280 and 1440 px widths
   - No console errors, uncaught exceptions or failed asset requests
-- Manual visual review of desktop, tablet and mobile screenshots for every page and the lightbox.
+- Manual visual review of desktop, tablet and mobile screenshots for every page, the dropdown, mobile menu, map embeds and the lightbox.
 
 The Playwright harness lives outside this repository (it was run from a temporary folder against `out/`), so the project has no extra test dependencies. To re-run the smoke checks after making changes:
 
@@ -435,24 +511,27 @@ Then click through the checklist above in a browser, including a narrow mobile v
 
 ## 13. Still needed from the church
 
-When these are confirmed, update the relevant data file and rebuild:
+When these are confirmed, update the relevant data file or page and rebuild:
 
 - [ ] Official pastorate profiles: names, positions, photos, bios (or a note that none should be listed)
 - [ ] Confirmed list of ministries / departments / units, descriptions and optional photos
-- [ ] Full street address and a precise Google Maps location/pin
+- [ ] House fellowship centre directory: centre names, meeting days and times, host locations and leaders
+- [ ] Confirmed special events and programmes: titles, dates, times, venues and descriptions
+- [ ] Full street address (the map pin is confirmed, but the full street address shown in text is not)
 - [ ] Official phone number, email address and WhatsApp line
 - [ ] Verified giving details: bank name, account name, account number and any approved other channels
 - [ ] Approved fuller statement of faith and founding history / milestones
+- [ ] Sermon notes, series archive and transcripts (if they should be hosted on the site rather than YouTube)
 - [ ] Final domain name (and any preferred email for the contact form)
 - [ ] Web3Forms access key (create at web3forms.com with the church email) to switch the enquiry form on
-- [ ] Any corrections to photo captions/categories, and confirmation that all 21 photos may be published publicly
+- [ ] Any corrections to photo captions/categories, and confirmation that all 24 photos may be published publicly
 
 ---
 
 ## 14. Credits
 
 - Photographs and logo: supplied by RCCG Living Seed Church, Ota.
-- Fonts: Fraunces and Manrope via Google Fonts (open-source, SIL OFL).
+- Fonts: Bricolage Grotesque and Figtree via Google Fonts (open-source, SIL OFL).
 - Icons: [Lucide](https://lucide.dev) (ISC licence) and custom brand marks in `components/ui/brand-icons.tsx`.
 - Built for the glory of God and the service of the Seed Arena family.
 

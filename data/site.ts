@@ -35,14 +35,32 @@ export const siteConfig = {
   },
 
   images: {
+    /**
+     * Landing-page hero background. It sits behind the hero text with a blur
+     * and navy overlay. Also included in the gallery.
+     */
     hero: {
-      src: "/images/homepage/hero-worship.jpg",
-      alt: "A worshipper in white raising his hands in praise during a church service, surrounded by the congregation.",
+      src: "/images/homepage/hero-background.jpg",
+      alt: "Members of RCCG Living Seed Church, Ota seated together with open Bibles during a service.",
     },
     welcome: {
       src: "/images/homepage/welcome-praise.jpg",
       alt: "Women in colourful gele dancing in joyful praise during a church service.",
     },
+  },
+
+  /**
+   * Verified Google Maps location supplied by the church.
+   * `shareUrl` is the exact link shared by the church; `embedUrl` shows the
+   * same place pin ("RCCG LSC Ota") inside the embedded map interface.
+   */
+  map: {
+    name: "RCCG LSC Ota",
+    shareUrl: "https://maps.app.goo.gl/gr8M6RPZC5ykjRyZA",
+    embedUrl:
+      "https://www.google.com/maps?q=RCCG%20LSC%20Ota&ll=6.6812873,3.2032295&z=17&output=embed",
+    latitude: 6.6812873,
+    longitude: 3.2032295,
   },
 
   /**
@@ -64,13 +82,44 @@ export const siteConfig = {
 export type NavItem = {
   label: string;
   href: string;
+  children?: NavItem[];
 };
 
+/**
+ * Primary navigation. `Ministries` carries a sub-navigation for the
+ * Departments and House Fellowship Centres pages.
+ */
 export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about/" },
   { label: "Pastorate", href: "/pastorate/" },
+  {
+    label: "Ministries",
+    href: "/ministries/",
+    children: [
+      { label: "Departments", href: "/departments/" },
+      { label: "House Fellowship Centres", href: "/house-fellowship/" },
+    ],
+  },
+  { label: "Events", href: "/events/" },
+  { label: "Sermons", href: "/sermons/" },
+  { label: "Gallery", href: "/gallery/" },
+  { label: "Contact Us", href: "/contact/" },
+];
+
+/** Giving is shown as a secondary button beside "Plan Your Visit". */
+export const givingNavItem: NavItem = { label: "Giving", href: "/giving/" };
+
+/** Flat list used by the footer so every page is one click away. */
+export const footerNavItems: NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about/" },
+  { label: "Pastorate", href: "/pastorate/" },
   { label: "Ministries", href: "/ministries/" },
+  { label: "Departments", href: "/departments/" },
+  { label: "House Fellowship Centres", href: "/house-fellowship/" },
+  { label: "Events", href: "/events/" },
+  { label: "Sermons", href: "/sermons/" },
   { label: "Gallery", href: "/gallery/" },
   { label: "Giving", href: "/giving/" },
   { label: "Contact Us", href: "/contact/" },
@@ -81,7 +130,8 @@ export type SocialIconName =
   | "facebook"
   | "x"
   | "tiktok"
-  | "youtube";
+  | "youtube"
+  | "telegram";
 
 export type SocialLink = {
   label: string;
@@ -116,20 +166,27 @@ export const socialLinks: SocialLink[] = [
   {
     label: "YouTube",
     handle: "@rccglscota",
-    href: "https://youtube.com/@rccglscota?si=KPYXgOqN79SyHEud",
+    href: "https://youtube.com/@rccglscota?si=FokR4mcCDbans6mq",
     icon: "youtube",
+  },
+  {
+    label: "Telegram",
+    handle: "Media Department",
+    href: "https://t.me/lscotamediadepartment",
+    icon: "telegram",
   },
 ];
 
+/** Gallery link for even more pictures from the church's media department. */
+export const galleryTelegramUrl = "https://t.me/lscotamediadepartment";
+
 /**
- * YouTube links.
- * `liveUrl` is used by every "Watch Live on YouTube" button.
- * It currently points to the official channel supplied by the church.
- * Replace it with a direct live-stream URL whenever one is available.
+ * YouTube links supplied by the church.
+ * `liveUrl` is used by every "Watch Live on YouTube" button and the Sermons page.
  */
 export const youtube = {
-  url: "https://youtube.com/@rccglscota?si=KPYXgOqN79SyHEud",
-  liveUrl: "https://youtube.com/@rccglscota?si=KPYXgOqN79SyHEud",
+  url: "https://youtube.com/@rccglscota?si=FokR4mcCDbans6mq",
+  liveUrl: "https://youtube.com/@rccglscota?si=FokR4mcCDbans6mq",
 };
 
 export function getFormattedAddress(): string {

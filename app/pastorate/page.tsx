@@ -131,7 +131,6 @@ export default function PastoratePage() {
                 <ButtonLink
                   href="/contact/#plan-your-visit"
                   variant="light"
-                  withArrow
                 >
                   Plan Your Visit
                 </ButtonLink>

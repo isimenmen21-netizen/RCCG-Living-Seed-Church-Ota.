@@ -1,20 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { siteConfig, socialLinks } from "@/data/site";
 import { defaultOgImage } from "@/lib/seo";
 
-const manrope = Manrope({
+const figtree = Figtree({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-figtree",
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -78,7 +79,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#223B55",
+  themeColor: "#0B2444",
 };
 
 function buildStructuredData() {
@@ -97,6 +98,7 @@ function buildStructuredData() {
     url: `${siteConfig.url}/`,
     logo: `${siteConfig.url}${siteConfig.logo.src}`,
     image: `${siteConfig.url}${siteConfig.images.hero.src}`,
+    hasMap: siteConfig.map.shareUrl,
     address: {
       "@type": "PostalAddress",
       ...(contact.streetAddress
@@ -144,17 +146,20 @@ export default function RootLayout({
   );
 
   return (
-    <html lang="en-NG" className={`${manrope.variable} ${fraunces.variable}`}>
+    <html lang="en-NG" className={`${figtree.variable} ${bricolage.variable}`}>
       <body className="min-h-screen bg-white">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-brand-blue-deep focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-brand-navy focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-white"
         >
           Skip to main content
         </a>
         <Header />
-        <main id="main-content">{children}</main>
+        <main id="main-content" className="overflow-x-clip">
+          {children}
+        </main>
         <Footer />
+        <MotionProvider />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: structuredData }}

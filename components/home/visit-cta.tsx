@@ -1,3 +1,5 @@
+import { ArrowUpRight, MapPin } from "lucide-react";
+import { siteConfig } from "@/data/site";
 import { ButtonLink } from "@/components/ui/button-link";
 
 export function VisitCta() {
@@ -49,11 +51,7 @@ export function VisitCta() {
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <ButtonLink
-              href="/contact/#plan-your-visit"
-              variant="primary"
-              withArrow
-            >
+            <ButtonLink href="/contact/#plan-your-visit" variant="primary">
               Plan Your Visit
             </ButtonLink>
             <ButtonLink href="/contact/" variant="outline" withArrow>
@@ -64,6 +62,37 @@ export function VisitCta() {
           <p className="mt-7 text-[0.68rem] font-extrabold tracking-[0.16em] text-muted uppercase">
             Sundays · Main Service 9:00 – 11:00 AM · Ota, Ogun State
           </p>
+
+          {/* Verified church pin on Google Maps */}
+          <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-[1.85rem] border border-brand-blue/10 bg-white p-2 text-left shadow-card">
+            <iframe
+              title="Google Map showing the church pin for RCCG LSC Ota (RCCG Living Seed Church, Ota)"
+              src={siteConfig.map.embedUrl}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              className="aspect-[4/3] h-auto w-full rounded-[1.45rem] border-0 sm:aspect-[16/8]"
+            />
+            <div className="flex flex-col items-start justify-between gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:px-5">
+              <p className="inline-flex items-start gap-2 text-sm leading-6 font-semibold text-brand-blue-deep">
+                <MapPin
+                  aria-hidden="true"
+                  className="mt-0.5 size-4 shrink-0 text-brand-green"
+                />
+                Find us on Google Maps — {siteConfig.map.name}
+              </p>
+              <a
+                href={siteConfig.map.shareUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-blue px-4 py-2 text-xs font-extrabold text-white transition-colors hover:bg-brand-blue-deep"
+              >
+                Open in Google Maps
+                <span className="sr-only">(opens in a new tab)</span>
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

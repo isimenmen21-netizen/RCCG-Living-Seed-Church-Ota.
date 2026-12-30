@@ -53,6 +53,19 @@ export default function MinistriesPage() {
                 there are many ways to grow and serve in the house of God. We
                 would love to help you find where you fit.
               </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <ButtonLink href="/departments/" variant="outline" size="sm" withArrow>
+                  Explore Departments
+                </ButtonLink>
+                <ButtonLink
+                  href="/house-fellowship/"
+                  variant="outline"
+                  size="sm"
+                  withArrow
+                >
+                  House Fellowship Centres
+                </ButtonLink>
+              </div>
             </div>
 
             <aside className="flex gap-4 rounded-[1.75rem] border border-brand-blue/10 bg-brand-mist p-6">
@@ -131,7 +144,6 @@ export default function MinistriesPage() {
                 <ButtonLink
                   href="/contact/#plan-your-visit"
                   variant="light"
-                  withArrow
                 >
                   Plan Your Visit
                 </ButtonLink>

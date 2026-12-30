@@ -38,12 +38,6 @@ export const metadata: Metadata = createPageMetadata({
     "We would love to hear from you. Find us in Ota, Ogun State, send a message or plan your visit to Seed Arena.",
 });
 
-const mapQuery = encodeURIComponent(
-  "RCCG Living Seed Church, Ota, Ogun State, Nigeria",
-);
-const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
-const mapLinkUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-
 const visitExpectations = [
   {
     title: "A warm welcome",
@@ -91,11 +85,7 @@ export default function ContactPage() {
           <ButtonLink href="#contact-form" variant="light" withArrow>
             Send a Message
           </ButtonLink>
-          <ButtonLink
-            href="#plan-your-visit"
-            variant="outline-light"
-            withArrow
-          >
+          <ButtonLink href="#plan-your-visit" variant="outline-light">
             Plan Your Visit
           </ButtonLink>
         </div>
@@ -279,7 +269,7 @@ export default function ContactPage() {
       </section>
 
       {/* Map */}
-      <section className="bg-brand-mist py-16 lg:py-20">
+      <section id="find-us" className="scroll-mt-24 bg-brand-mist py-16 lg:py-20">
         <div className="container-page">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-12">
             <div>
@@ -291,15 +281,21 @@ export default function ContactPage() {
                 </span>
               </h2>
               <p className="mt-4 text-base leading-8 text-muted">
-                Use the map to explore the area. For door-to-door directions,
-                open the map in Google Maps — and watch this space for the
-                church’s exact street address.
+                Use the map to find the church pin for{" "}
+                <span className="font-semibold text-brand-blue-deep">
+                  {siteConfig.map.name}
+                </span>
+                . For turn-by-turn directions from where you are, open the pin
+                in Google Maps.
               </p>
               <p className="mt-3 text-sm leading-7 text-muted">
                 {formattedAddress}
+                {!contact.streetAddress
+                  ? " — the full street address will be published here once confirmed."
+                  : null}
               </p>
               <ButtonLink
-                href={mapLinkUrl}
+                href={siteConfig.map.shareUrl}
                 variant="blue"
                 withArrow
                 className="mt-6"
@@ -310,8 +306,8 @@ export default function ContactPage() {
 
             <div className="overflow-hidden rounded-[2rem] border border-brand-blue/10 bg-white p-2 shadow-card">
               <iframe
-                title="Map showing RCCG Living Seed Church, Ota, Ogun State, Nigeria"
-                src={mapEmbedUrl}
+                title="Google Map showing the church pin for RCCG LSC Ota (RCCG Living Seed Church, Ota)"
+                src={siteConfig.map.embedUrl}
                 loading="lazy"
                 allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"

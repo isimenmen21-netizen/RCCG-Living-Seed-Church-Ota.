@@ -6,6 +6,8 @@ import {
   getFeaturedGalleryImages,
   type GalleryAspect,
 } from "@/data/gallery";
+import { galleryTelegramUrl } from "@/data/site";
+import { TelegramIcon } from "@/components/ui/brand-icons";
 import { ButtonLink } from "@/components/ui/button-link";
 import { SectionHeading } from "@/components/ui/section-heading";
 
@@ -16,7 +18,7 @@ const aspectClasses: Record<GalleryAspect, string> = {
 };
 
 export function GalleryPreview() {
-  const images = getFeaturedGalleryImages(6);
+  const images = getFeaturedGalleryImages(9);
 
   return (
     <section className="bg-white py-20 lg:py-28">
@@ -34,14 +36,18 @@ export function GalleryPreview() {
             }
             description="A glimpse of God's goodness among us — from worship and thanksgiving to serving our community together."
           />
-          <ButtonLink
-            href="/gallery/"
-            variant="outline"
-            withArrow
-            className="shrink-0 self-start lg:self-auto"
-          >
-            View Gallery
-          </ButtonLink>
+          <div className="flex shrink-0 flex-col gap-3 self-start sm:flex-row lg:self-auto">
+            <ButtonLink href="/gallery/" variant="outline" withArrow>
+              View Gallery
+            </ButtonLink>
+            <ButtonLink
+              href={galleryTelegramUrl}
+              variant="blue"
+              icon={<TelegramIcon aria-hidden="true" className="size-4" />}
+            >
+              More Photos on Telegram
+            </ButtonLink>
+          </div>
         </div>
 
         <div className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3">
@@ -50,7 +56,7 @@ export function GalleryPreview() {
               key={image.id}
               href="/gallery/"
               aria-label={`View the church gallery — ${image.caption}`}
-              className={`group relative mb-5 block break-inside-avoid overflow-hidden rounded-[1.5rem] bg-brand-mist shadow-card transition-shadow duration-300 hover:shadow-lift ${
+              className={`group relative mb-5 block break-inside-avoid overflow-hidden rounded-[1.5rem] bg-brand-mist shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift ${
                 aspectClasses[image.aspect ?? "landscape"]
               }`}
             >
@@ -84,9 +90,21 @@ export function GalleryPreview() {
           ))}
         </div>
 
-        <p className="mt-4 flex items-center gap-2 text-xs font-semibold text-muted">
+        <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-muted">
           <Images aria-hidden="true" className="size-4 text-brand-green" />
-          Tap any photo to browse the full gallery.
+          Tap any photo to browse the full gallery — and find even more
+          pictures on our{" "}
+          <a
+            href={galleryTelegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded font-bold text-brand-blue transition-colors hover:text-brand-green"
+          >
+            Telegram media channel
+            <span className="sr-only">(opens in a new tab)</span>
+            <ArrowUpRight aria-hidden="true" className="size-3.5" />
+          </a>
+          .
         </p>
       </div>
     </section>

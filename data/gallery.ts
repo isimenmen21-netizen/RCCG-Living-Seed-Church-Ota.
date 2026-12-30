@@ -50,6 +50,42 @@ export type GalleryImage = {
  */
 export const galleryImages: GalleryImage[] = [
   {
+    id: "together-in-the-word",
+    src: "/images/gallery/together-in-the-word.jpg",
+    alt: "Members of RCCG Living Seed Church, Ota seated together with open Bibles during a service.",
+    caption: "Together in the Word",
+    category: "worship-services",
+    width: 1080,
+    height: 698,
+    aspect: "landscape",
+    focalPoint: "center 45%",
+    featured: true,
+  },
+  {
+    id: "thanksgiving-worship",
+    src: "/images/gallery/thanksgiving-worship.jpg",
+    alt: "A woman worshipping with her eyes closed during a Thanksgiving Service.",
+    caption: "A heart full of worship",
+    category: "worship-services",
+    width: 1080,
+    height: 722,
+    aspect: "portrait",
+    focalPoint: "42% center",
+    featured: true,
+  },
+  {
+    id: "thanksgiving-congregation",
+    src: "/images/gallery/thanksgiving-congregation.jpg",
+    alt: "Seated congregation in colourful attire at a Thanksgiving Service.",
+    caption: "Our Thanksgiving congregation",
+    category: "special-celebrations",
+    width: 1080,
+    height: 720,
+    aspect: "landscape",
+    focalPoint: "center 40%",
+    featured: true,
+  },
+  {
     id: "worship-in-unity",
     src: "/images/gallery/worship-in-unity.jpg",
     alt: "A worshipper in white raising his hands in praise during a church service, surrounded by the congregation.",
@@ -294,7 +330,10 @@ export function getCategoryLabel(categoryId: GalleryCategoryId): string {
   );
 }
 
-export function getFeaturedGalleryImages(limit = 6): GalleryImage[] {
+export function getFeaturedGalleryImages(limit = 9): GalleryImage[] {
   const featured = galleryImages.filter((image) => image.featured);
-  return (featured.length > 0 ? featured : galleryImages).slice(0, limit);
+  const others = galleryImages.filter((image) => !image.featured);
+  // Featured photos come first; any remaining slots are filled from the start
+  // of the gallery so the preview always reaches the requested count.
+  return [...featured, ...others].slice(0, limit);
 }

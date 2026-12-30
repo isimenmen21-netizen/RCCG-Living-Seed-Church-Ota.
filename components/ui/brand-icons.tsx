@@ -65,3 +65,11 @@ export function WhatsAppIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function TelegramIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M21.94 3.4 18.6 20.15c-.25 1.1-.9 1.37-1.82.85l-5.02-3.7-2.42 2.33c-.27.27-.49.49-1.01.49l.36-5.13L18 6.34c.4-.36-.09-.56-.63-.2L6.15 13.6.68 11.9c-1.19-.37-1.21-1.19.25-1.76L20.53 2.5c.99-.36 1.85.24 1.41.9Z" />
+    </svg>
+  );
+}

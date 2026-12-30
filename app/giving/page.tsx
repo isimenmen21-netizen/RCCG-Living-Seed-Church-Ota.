@@ -74,7 +74,6 @@ export default function GivingPage() {
           <ButtonLink
             href="/contact/#plan-your-visit"
             variant="outline-light"
-            withArrow
           >
             Plan Your Visit
           </ButtonLink>

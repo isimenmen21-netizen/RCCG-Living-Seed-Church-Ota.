@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Images } from "lucide-react";
 import { galleryImages } from "@/data/gallery";
-import { socialLinks } from "@/data/site";
+import { galleryTelegramUrl, socialLinks } from "@/data/site";
 import { createPageMetadata } from "@/lib/seo";
-import { InstagramIcon } from "@/components/ui/brand-icons";
+import { InstagramIcon, TelegramIcon } from "@/components/ui/brand-icons";
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
 import { ButtonLink } from "@/components/ui/button-link";
 import { PageHero } from "@/components/ui/page-hero";
@@ -53,17 +53,27 @@ export default function GalleryPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3 text-sm font-bold text-brand-blue-deep">
-              <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-brand-green/10 text-brand-green">
-                <Images aria-hidden="true" className="size-5" />
-              </span>
-              <span>
-                {galleryImages.length}{" "}
-                {galleryImages.length === 1 ? "photograph" : "photographs"}
-                <span className="block text-xs font-semibold text-muted">
-                  From our church family
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-end xl:flex-row">
+              <div className="flex items-center gap-3 text-sm font-bold text-brand-blue-deep">
+                <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-brand-green/10 text-brand-green">
+                  <Images aria-hidden="true" className="size-5" />
                 </span>
-              </span>
+                <span>
+                  {galleryImages.length}{" "}
+                  {galleryImages.length === 1 ? "photograph" : "photographs"}
+                  <span className="block text-xs font-semibold text-muted">
+                    From our church family
+                  </span>
+                </span>
+              </div>
+              <ButtonLink
+                href={galleryTelegramUrl}
+                variant="blue"
+                size="sm"
+                icon={<TelegramIcon aria-hidden="true" className="size-4" />}
+              >
+                More Pictures on Telegram
+              </ButtonLink>
             </div>
           </div>
 
@@ -125,16 +135,17 @@ export default function GalleryPage() {
                 </h2>
                 <p className="mt-5 max-w-xl text-base leading-8 text-white/75">
                   Follow our official social channels for service highlights,
-                  announcements and encouragement from the Word.
+                  announcements and encouragement from the Word — and browse
+                  even more photographs from our media department on Telegram.
                 </p>
               </div>
-              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col">
                 <ButtonLink
-                  href="/contact/#plan-your-visit"
+                  href={galleryTelegramUrl}
                   variant="light"
-                  withArrow
+                  icon={<TelegramIcon aria-hidden="true" className="size-4" />}
                 >
-                  Plan Your Visit
+                  View More Pictures on Telegram
                 </ButtonLink>
                 {instagram ? (
                   <ButtonLink
@@ -143,11 +154,13 @@ export default function GalleryPage() {
                     icon={
                       <InstagramIcon aria-hidden="true" className="size-4" />
                     }
-                    withArrow
                   >
                     Follow on Instagram
                   </ButtonLink>
                 ) : null}
+                <ButtonLink href="/contact/#plan-your-visit" variant="outline-light">
+                  Plan Your Visit
+                </ButtonLink>
               </div>
             </div>
           </div>
